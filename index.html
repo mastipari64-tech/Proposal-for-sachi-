@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rujul ❤️ Sachi</title>
+<style>
+    body {
+        font-family: 'Comic Sans MS', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+    #message {
+        margin-bottom: 20px;
+        font-size: 1.2em;
+        max-width: 80%;
+    }
+    button {
+        padding: 15px 30px;
+        margin: 10px;
+        font-size: 1em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.2s;
+    }
+    #yes { background-color: #4CAF50; color: white; }
+    #no { background-color: #f44336; color: white; position: relative; }
+    .option-btn {
+        display: block;
+        margin: 10px auto;
+        background: #ffd700;
+        color: #000;
+    }
+</style>
+</head>
+<body>
+
+<div id="message">
+    Hey Sachi 🌸, Rujul ka surprise message ❤️<br>
+    Kya tum dobara meri zindagi me aaogi?
+</div>
+
+<button id="yes">Yes</button>
+<button id="no">No</button>
+
+<div id="puzzle-area"></div>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const message = document.getElementById('message');
+const puzzleArea = document.getElementById('puzzle-area');
+
+let noMessages = [
+    "No? 😢 Really? Tumhe yaad hai maine kaha tha 'No ka option hi nahi'? 😄",
+    "Tumhare bina har pal adhoora lagta hai 😭",
+    "Chalo ek puzzle khelte hain, shayad tumhe maza aaye! 🤓",
+    "Thoda socho, kya humari yaadein bhool gaye ho? 🌸",
+    "Rujul ki muskaan tumhari yaad me hai 😘"
+];
+
+let yesMessages = [
+    "YES!!! ❤️ Tumne dil jeet liya 😍",
+    "Har pal tumhare bina adhoora tha 💖",
+    "Tumhare saath zindagi ka har rang pyaara lagega 🌈",
+    "Rujul tumse hamesha pyaar karega ❤️",
+    "Ab tumhare saath naye yaadein banayenge 💕"
+];
+
+let puzzles = [
+    {
+        question: "Rujul + Sachi = ?",
+        options: ["💖 Love", "💔 Heartbreak", "😂 Friendship"],
+        correct: 0
+    },
+    {
+        question: "Rujul tumhare liye kya feel karta hai?",
+        options: ["❤️ Pyaar", "😡 Gussa", "😴 Bore"],
+        correct: 0
+    },
+    {
+        question: "Agar tum Yes bolo toh?",
+        options: ["🎉 Celebration", "😢 Sadness", "😂 Laughing"],
+        correct: 0
+    }
+];
+
+// Move No button randomly
+function moveNoButton() {
+    let x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    let y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}
+
+// Show a puzzle
+function showPuzzle() {
+    puzzleArea.innerHTML = '';
+    let p = puzzles[Math.floor(Math.random()*puzzles.length)];
+    let q = document.createElement('div');
+    q.innerHTML = `<h3>${p.question}</h3>`;
+    puzzleArea.appendChild(q);
+
+    p.options.forEach((opt, index) => {
+        let btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerText = opt;
+        btn.addEventListener('click', () => {
+            if(index === p.correct){
+                message.innerHTML = "Sahi jawab! ❤️ Tumhare saath har pal special lagega!";
+            } else {
+                message.innerHTML = "Hmm, thoda try karte hai 😅 Tumhare bina Rujul adhoora hai 😭";
+            }
+            setTimeout(showPuzzle, 3000); // Next puzzle after 3 sec
+        });
+        puzzleArea.appendChild(btn);
+    });
+}
+
+// No button hover
+noBtn.addEventListener('mouseenter', () => {
+    moveNoButton();
+    message.innerHTML = noMessages[Math.floor(Math.random()*noMessages.length)];
+});
+
+// Yes button click
+yesBtn.addEventListener('click', () => {
+    message.innerHTML = yesMessages[Math.floor(Math.random()*yesMessages.length)];
+    showPuzzle();
+});
+
+</script>
+</body>
+</html>
